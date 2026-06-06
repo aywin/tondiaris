@@ -1,0 +1,23 @@
+== TONDIARIS BACKEND — COMMANDES ==
+
+# 1. Activer le venv (à faire à chaque nouvelle session terminal)
+source venv/bin/activate
+
+# 2. Installer les dépendances (une seule fois, ou après ajout dans requirements.txt)
+pip install -r requirements.txt
+
+# 3. Lancer le backend — MODE STABLE (recommandé pour tester l'export)
+#    Pas de rechargement auto → pas de 502 pendant les tests
+uvicorn main:app
+
+# 4. Lancer en mode développement (rechargement auto au changement de fichier)
+#    ⚠ CAUSE des 502 si on exporte pendant un rechargement !
+uvicorn main:app --reload
+
+# 5. Après avoir modifié du code Python :
+#    → Arrêter le backend (Ctrl+C) puis relancer `uvicorn main:app`
+
+# 6. Docs API automatiques (une fois le backend lancé)
+# http://localhost:8000/docs      → Swagger UI
+# http://localhost:8000/redoc     → ReDoc
+# http://localhost:8000/health    → vérifier que ça tourne

@@ -1,0 +1,27 @@
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+
+# Validation et settings
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# Gemini SDK (officiel juin 2026)
+google-genai==1.16.0
+
+# Supabase
+supabase==2.10.0
+
+# Utilitaires HTTP et SSE
+httpx==0.28.1
+sse-starlette==2.1.3
+
+# Variables d'environnement
+python-dotenv==1.0.1
+
+# Génération de fichiers (actif plus tard)
+python-docx==1.1.2
+pypdf>=4.0.0
+python-multipart>=0.0.9
+openpyxl==3.1.5
+reportlab==4.2.5

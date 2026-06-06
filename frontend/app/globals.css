@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ── Variables ── */
+:root {
+  /* Brand */
+  --brand:          #166534;
+  --brand-hover:    #15803D;
+  --brand-light:    #DCFCE7;
+  --brand-mid:      #22C55E;
+
+  /* Accent amber (À compléter, highlights) */
+  --accent:         #D97706;
+  --accent-light:   #FEF3C7;
+
+  /* Backgrounds — tous chauds */
+  --bg-app:         #F4F2EE;
+  --bg-chat:        #FAFAF8;
+  --bg-sidebar:     #FEFCF8;
+  --bg-canvas:      #D4CFC5;
+  --bg-white:       #FFFFFF;
+
+  /* Text */
+  --text-primary:   #1C1917;
+  --text-secondary: #78716C;
+  --text-muted:     #A8A29E;
+
+  /* Borders */
+  --border:         #E7E3DB;
+  --border-strong:  #C8C2B6;
+
+  /* Doc type accent colors */
+  --doc-rapport-de-stage: #166534;
+  --doc-rapport-pfe:      #4338CA;
+  --doc-memoire:          #B45309;
+  --doc-soutenance:       #7C3AED;
+  --doc-business-plan:    #0F4C81;
+
+  /* Fonts */
+  --font-ui:  var(--font-jakarta), system-ui, sans-serif;
+  --font-doc: var(--font-lora), Georgia, serif;
+}
+
+/* ── Reset ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+/* ── Animations ── */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.cursor::after {
+  content: "▋";
+  animation: blink 1s infinite;
+  color: var(--brand);
+  margin-left: 2px;
+  font-size: 14px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.28s ease; }
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes borderFill {
+  from { height: 0; }
+  to   { height: 100%; }
+}
+
+/* ── Tiptap / ProseMirror ── */
+.doc-body .ProseMirror {
+  outline: none;
+  min-height: 32px;
+}
+.doc-body .ProseMirror p {
+  margin: 0 0 9px;
+  text-align: justify;
+  font-size: 11pt;
+  line-height: 1.7;
+  color: #2C2825;
+  font-family: "Crimson Pro", Georgia, serif;
+}
+.doc-body .ProseMirror p:last-child { margin-bottom: 0; }
+
+/* Placeholder */
+.doc-body .ProseMirror p.is-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-style: italic;
+  font-size: 10pt;
+  font-family: var(--font-ui);
+  padding: 2px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Focus */
+.doc-body .ProseMirror:focus {
+  background: rgba(22, 101, 52, 0.02);
+  border-radius: 3px;
+}
